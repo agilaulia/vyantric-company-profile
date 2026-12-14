@@ -1,0 +1,234 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL") // pooled connection (runtime queries)
+  directUrl = env("DIRECT_URL")   // direct connection (migrations & seeding)
+}
+
+// ---------------------------------------------------------------------------
+// 1. Company profile & core values
+// ---------------------------------------------------------------------------
+
+model CompanyProfile {
+  id             String   @id @default(cuid())
+  slug           String   @unique
+  brandName      String
+  legalName      String
+  tagline        String
+  summary        String
+  positioning    String
+  website        String
+  contactName    String
+  contactEmail   String
+  contactPhone   String
+  officeName     String
+  officeAddress  String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model CoreValue {
+  id           String   @id @default(cuid())
+  slug         String   @unique
+  // PILLAR | DIFFERENTIATOR | FRAMEWORK | COMPARISON
+  category     String
+  title        String
+  description  String
+  displayOrder Int      @default(0)
+
+  @@index([category, displayOrder])
+}
+
+// ---------------------------------------------------------------------------
+// 2. Service catalog, packages, add-ons
+// ---------------------------------------------------------------------------
+
+model Service {
+  id           String           @id @default(cuid())
+  slug         String           @unique
+  // OPERATED | CAPABILITY_GROUP
+  category     String
+  name         String
+  summary      String
+  displayOrder Int              @default(0)
+  packages     PackageService[]
+
+  @@index([category, displayOrder])
+}
+
+model ConsumptionModel {
+  id           String @id @default(cuid())
+  slug         String @unique
+  name         String
+  operatedBy   String
+  description  String
+  displayOrder Int    @default(0)
+}
+
+model ServicePackage {
+  id                String               @id @default(cuid())
+  // ESSENTIAL | PRO | SOVEREIGN
+  code              String               @unique
+  slug              String               @unique
+  name              String
+  targetAudience    String
+  maxEndpoints      Int?                 // null = no cap / per scope
+  logSourcesLimit   Int?                 // null = per scope
+  packetRetention   String
+  dedicatedInstance Boolean              @default(false)
+  features          Json
+  displayOrder      Int                  @default(0)
+  services          PackageService[]
+  scenarios         IndustryScenario[]
+  assessments       AssessmentSubmission[]
+}
+
+model PackageService {
+  packageId    String
+  serviceId    String
+  coverageNote String?
+  package      ServicePackage @relation(fields: [packageId], references: [id], onDelete: Cascade)
+  service      Service        @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+
+  @@id([packageId, serviceId])
+}
+
+model ServiceAddon {
+  id           String @id @default(cuid())
+  slug         String @unique
+  name         String
+  billingBasis String
+  appliesWhen  String
+  displayOrder Int    @default(0)
+}
+
+// Inclusions, billed-separately items and hard exclusions (PDF p.12-13)
+model CatalogNote {
+  id           String @id @default(cuid())
+  slug         String @unique
+  // INCLUDED | BILLED_SEPARATELY | NOT_INCLUDED | DEFINITION
+  kind         String
+  title        String
+  body         String
+  displayOrder Int    @default(0)
+
+  @@index([kind, displayOrder])
+}
+
+// ---------------------------------------------------------------------------
+// 3. Security operations cycle & onboarding
+// ---------------------------------------------------------------------------
+
+model OperationStage {
+  id           String @id @default(cuid())
+  // CONTINUOUS_CYCLE | INCIDENT_WORKFLOW
+  workflowType String
+  stepNumber   Int
+  title        String
+  description  String
+
+  @@unique([workflowType, stepNumber])
+}
+
+model OnboardingPhase {
+  id          String @id @default(cuid())
+  // ONBOARDING_90_DAY | MATURITY_12_MONTH
+  roadmapType String
+  phaseNumber Int
+  timeframe   String
+  title       String
+  milestones  Json
+
+  @@unique([roadmapType, phaseNumber])
+}
+
+// ---------------------------------------------------------------------------
+// 4. Metrics & SLA
+// ---------------------------------------------------------------------------
+
+model SlaMetric {
+  id            String  @id @default(cuid())
+  serviceArea   String
+  measurement   String
+  lowTarget     String?
+  mediumTarget  String?
+  highTarget    String?
+  // Used when one target applies to every severity
+  unifiedTarget String?
+  displayOrder  Int     @default(0)
+}
+
+model SuccessMetric {
+  id           String @id @default(cuid())
+  // OUTCOME_GROUP | BENCHMARK
+  metricType   String
+  category     String
+  title        String
+  value        String?
+  indicators   Json
+  displayOrder Int    @default(0)
+
+  @@index([metricType, displayOrder])
+}
+
+// ---------------------------------------------------------------------------
+// 5. Industry scenarios
+// ---------------------------------------------------------------------------
+
+model IndustryScenario {
+  id                   String          @id @default(cuid())
+  slug                 String          @unique
+  // FINANCIAL_SERVICES | MANUFACTURING | ENTERPRISE_GROUP | ...
+  industry             String
+  title                String
+  problem              String
+  solution             String
+  result               String
+  recommendedPackageId String?
+  recommendedPackage   ServicePackage? @relation(fields: [recommendedPackageId], references: [id], onDelete: SetNull)
+  displayOrder         Int             @default(0)
+
+  @@index([industry])
+}
+
+// ---------------------------------------------------------------------------
+// 6. Cyber Resilience Assessment submissions
+// ---------------------------------------------------------------------------
+
+model AssessmentSubmission {
+  id                   String          @id @default(cuid())
+  referenceCode        String          @unique
+  fullName             String
+  workEmail            String
+  phone                String?
+  companyName          String
+  jobTitle             String?
+  industry             String
+  endpointRange        String
+  siteCount            Int
+  isRegulatedEntity    Boolean
+  preferredModel       String
+  currentMaturity      String
+  assessmentScopes     Json
+  notes                String?
+  readinessTier        String
+  recommendedPackageId String
+  recommendedPackage   ServicePackage  @relation(fields: [recommendedPackageId], references: [id])
+  estimatedAddons      Json
+  // RECEIVED | IN_REVIEW | SCHEDULED | CLOSED
+  status               String          @default("RECEIVED")
+  createdAt            DateTime        @default(now())
+
+  @@index([industry])
+  @@index([status])
+  @@index([createdAt])
+}
+
+// Atomic yearly counter used to mint reference codes (VYN-CRA-2026-0001)
+model ReferenceCounter {
+  year  Int @id
+  value Int @default(0)
+}

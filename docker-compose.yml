@@ -1,0 +1,23 @@
+# Optional local PostgreSQL for reviewers who do not use Supabase / Neon.
+#   docker compose up -d
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: vyantric-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: vyantric
+      POSTGRES_PASSWORD: vyantric
+      POSTGRES_DB: vyantric
+    ports:
+      - "5432:5432"
+    volumes:
+      - vyantric-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vyantric"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  vyantric-pgdata:
