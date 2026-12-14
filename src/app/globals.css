@@ -64,6 +64,59 @@ body {
   outline-offset: 2px;
 }
 
+/* Scroll-reveal & micro-motion transitions */
+.reveal {
+  opacity: 0;
+  transition-property: opacity, transform;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal[data-reveal="up"] {
+  transform: translate3d(0, 26px, 0) scale(0.99);
+}
+
+.reveal[data-reveal="down"] {
+  transform: translate3d(0, -22px, 0);
+}
+
+.reveal[data-reveal="left"] {
+  transform: translate3d(28px, 0, 0);
+}
+
+.reveal[data-reveal="right"] {
+  transform: translate3d(-28px, 0, 0);
+}
+
+.reveal[data-reveal="fade"] {
+  transform: scale(0.985);
+}
+
+.reveal[data-visible="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@keyframes fadeUpIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-hero-in {
+  opacity: 0;
+  animation: fadeUpIn 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-panel-in {
+  animation: fadeUpIn 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -71,5 +124,11 @@ body {
   * {
     transition: none !important;
     animation: none !important;
+  }
+  .reveal,
+  .animate-hero-in,
+  .animate-panel-in {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

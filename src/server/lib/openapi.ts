@@ -1,4 +1,4 @@
-/** Hand-written OpenAPI 3.0.3 description of the public API. Also drives the /api-docs page. */
+/** Hand-written OpenAPI 3.0.3 description of the public API. */
 
 type Param = { name: string; in: "query" | "path" | "header"; required?: boolean; description: string; schema: { type: string; enum?: string[]; default?: number } };
 export type Endpoint = {

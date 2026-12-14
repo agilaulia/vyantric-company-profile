@@ -7,7 +7,7 @@ All company profile content is stored in **PostgreSQL** via **Prisma**, rendered
 ## Features
 
 - **Database-backed Company Profile UI**: Hero highlights, company profile & core values, service catalog & tiers (`ESSENTIAL`, `PRO`, `SOVEREIGN`), add-ons & billing scope notes, security operations cycle & onboarding roadmaps, contractual SLA & benchmarks, filterable industry scenarios, and an interactive Cyber Resilience Assessment form.
-- **REST API v1 & OpenAPI 3.0.3**: Consistent response envelope (`{ success, message, data, meta }` / `{ success: false, message, error, meta }`), machine-readable spec at `/api/v1/openapi`, and interactive API reference page at `/api-docs`.
+- **REST API v1 & OpenAPI 3.0.3**: Consistent response envelope (`{ success, message, data, meta }` / `{ success: false, message, error, meta }`) and machine-readable OpenAPI spec at `/api/v1/openapi`.
 - **Deterministic Recommendation Engine**: Evaluates industry, endpoint range, site count, regulatory status, preferred model, and current maturity to recommend a service tier, readiness tier, and estimated add-ons.
 - **Security Controls**:
   - Strict Zod input validation, mass-assignment rejection, and HTML/control-character sanitization.
@@ -32,7 +32,6 @@ All company profile content is stored in **PostgreSQL** via **Prisma**, rendered
 ├── src/
 │   ├── app/
 │   │   ├── page.tsx           # Server-rendered company profile page (force-dynamic)
-│   │   ├── api-docs/page.tsx  # Human-readable API v1 reference
 │   │   └── api/v1/            # REST API route handlers
 │   ├── components/
 │   │   ├── layout/            # Navbar & footer
@@ -109,7 +108,6 @@ npm run dev
 
 Open:
 - Web app: [http://localhost:3000](http://localhost:3000)
-- API reference: [http://localhost:3000/api-docs](http://localhost:3000/api-docs)
 - Health check: [http://localhost:3000/api/v1/health](http://localhost:3000/api/v1/health)
 
 ## API Endpoints (`v1`)

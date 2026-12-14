@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent, type ReactNode } from "react";
+import { Reveal } from "@/components/ui/motion";
 import { Badge, Section } from "@/components/ui/primitives";
 
 type ApiError = { field?: string; message: string };
@@ -165,11 +166,11 @@ export function AssessmentSection({ office }: { office: { address: string; email
       lead="Understand your exposure first — then deploy to your risk profile. Vyantric proposes a structured 2-week discovery before any SOC/MDR deployment."
     >
       <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
-        <div>
+        <Reveal direction="right" delay={60}>
           <h3 className="text-sm font-medium text-ink">What the discovery covers</h3>
           <ol className="mt-4 divide-y divide-line rounded-md border border-line">
             {SCOPES.map(([, label], i) => (
-              <li key={label} className="flex gap-3 px-4 py-3 text-sm text-ink-2">
+              <li key={label} className="flex gap-3 px-4 py-3 text-sm text-ink-2 transition-colors duration-150 hover:bg-panel/60">
                 <span className="font-mono text-xs text-accent">{String(i + 1).padStart(2, "0")}</span>
                 {label}
               </li>
@@ -182,10 +183,11 @@ export function AssessmentSection({ office }: { office: { address: string; email
             <p>{office.email}</p>
             <p className="mt-3">{office.address}</p>
           </div>
-        </div>
+        </Reveal>
 
+        <Reveal direction="left" delay={140}>
         {result ? (
-          <div className="rounded-md border border-line bg-panel p-6" aria-live="polite">
+          <div className="animate-panel-in rounded-md border border-line bg-panel p-6" aria-live="polite">
             <p className="font-mono text-xs text-ok">REQUEST RECEIVED</p>
             <h3 className="mt-2 text-xl font-semibold text-ink">Your reference: <span className="font-mono">{result.referenceCode}</span></h3>
             <p className="mt-2 text-sm text-ink-2">{result.nextStep}</p>
@@ -329,13 +331,13 @@ export function AssessmentSection({ office }: { office: { address: string; email
             <button
               type="submit"
               disabled={submitting}
-              className="mt-6 rounded bg-accent px-5 py-2.5 text-sm font-medium text-accent-ink transition-colors hover:bg-accent-hover disabled:opacity-60"
+              className="mt-6 rounded bg-accent px-5 py-2.5 text-sm font-medium text-accent-ink transition-all duration-200 hover:-translate-y-px hover:bg-accent-hover active:translate-y-0 disabled:opacity-60"
             >
               {submitting ? "Submitting…" : "Request assessment"}
             </button>
-            <p className="mt-3 font-mono text-[11px] text-ink-3">POST /api/v1/assessments · validated and stored server-side</p>
           </form>
         )}
+        </Reveal>
       </div>
     </Section>
   );

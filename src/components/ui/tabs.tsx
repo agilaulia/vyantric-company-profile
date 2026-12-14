@@ -51,7 +51,7 @@ export function Tabs({ items, label }: { items: TabItem[]; label: string }) {
           hidden={t.id !== active}
           className="pt-6"
         >
-          {t.id === active ? t.content : null}
+          {t.id === active ? <div className="animate-panel-in">{t.content}</div> : null}
         </div>
       ))}
     </div>
