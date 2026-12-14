@@ -11,7 +11,6 @@ export function MetricsSection({ data }: { data: Metrics }) {
   return (
     <Section
       id="sla"
-      index="04 · METRICS & SLA"
       title="Contractual. Measured. Not claims."
       lead="First response is the same on all three tiers. SLA credits apply when a commitment is breached."
     >

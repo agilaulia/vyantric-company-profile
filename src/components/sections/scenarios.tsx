@@ -67,7 +67,6 @@ export function ScenariosSection({ initial }: { initial: Scenario[] }) {
   return (
     <Section
       id="scenarios"
-      index="05 · INDUSTRY SCENARIOS"
       title="How it works on real scenarios."
       lead="Most breaches follow the same path — phishing or stolen credentials, quiet lateral movement, then ransomware or data theft. Vyantric watches the whole chain."
       band

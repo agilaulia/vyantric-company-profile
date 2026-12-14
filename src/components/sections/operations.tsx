@@ -64,7 +64,6 @@ export function OperationsSection({ data }: { data: OperationsData }) {
   return (
     <Section
       id="operations"
-      index="03 · SECURITY OPERATIONS CYCLE & ONBOARDING"
       title="One continuous cycle — not a series of projects."
       lead="Every incident makes the next detection sharper. Coverage is built on the right foundations in 90 days, then matured over 12 months."
       band

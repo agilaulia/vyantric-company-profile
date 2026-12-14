@@ -8,7 +8,6 @@ export function ProfileSection({ data }: { data: Company }) {
   return (
     <Section
       id="profile"
-      index="01 · PROFILE & CORE VALUES"
       title="One accountable partner for continuous cybersecurity operations."
       lead={data.profile?.summary}
       band

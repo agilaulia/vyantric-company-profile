@@ -3,14 +3,12 @@ import { Reveal, ScrollFloat } from "@/components/ui/motion";
 
 export function Section({
   id,
-  index,
   title,
   lead,
   band = false,
   children,
 }: {
   id: string;
-  index: string;
   title: string;
   lead?: string;
   band?: boolean;
@@ -23,10 +21,7 @@ export function Section({
       <div className="relative mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
         <ScrollFloat speed={10}>
           <Reveal direction="up" duration={600} className="mb-12 max-w-3xl">
-            <span className="chip">
-              {index}
-            </span>
-            <h2 className="mt-5 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{title}</h2>
+            <h2 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{title}</h2>
             {lead && <p className="mt-4 text-base leading-relaxed text-ink-2">{lead}</p>}
           </Reveal>
         </ScrollFloat>

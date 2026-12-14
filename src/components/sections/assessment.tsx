@@ -164,7 +164,6 @@ export function AssessmentSection({ office }: { office: { address: string; email
   return (
     <Section
       id="assessment"
-      index="06 · CYBER RESILIENCE ASSESSMENT"
       title="Start with a Cyber Resilience Assessment."
       lead="Understand your exposure first — then deploy to your risk profile. Vyantric proposes a structured 2-week discovery before any SOC/MDR deployment."
     >

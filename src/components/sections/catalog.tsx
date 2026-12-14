@@ -174,7 +174,6 @@ export function CatalogSection({ data }: { data: Catalog }) {
   return (
     <Section
       id="catalog"
-      index="02 · SERVICE CATALOG"
       title="Three tiers, one SLA, and every add-on priced upfront."
       lead="Choose how Vyantric operates your security — from a fully managed SOC to a dedicated sovereign deployment."
     >
