@@ -10,7 +10,7 @@ function Packages({ data }: { data: Catalog }) {
     <div>
       <div className="grid gap-4 lg:grid-cols-3">
         {data.packages.map((p, idx) => (
-          <div key={p.code} className="animate-panel-in h-full" style={{ animationDelay: `${idx * 70}ms` }}>
+          <Reveal key={p.code} delay={idx * 85} className="h-full">
             <Panel className="flex h-full flex-col">
               <div className="flex items-center justify-between">
                 <h4 className="text-base font-medium text-ink">{p.name}</h4>
@@ -43,7 +43,7 @@ function Packages({ data }: { data: Catalog }) {
                 ))}
               </ul>
             </Panel>
-          </div>
+          </Reveal>
         ))}
       </div>
       <p className="mt-4 text-sm text-ink-2">All tiers include the same contractual SLA. Final scope is agreed per engagement.</p>
@@ -82,13 +82,13 @@ function Models({ data }: { data: Catalog }) {
       </p>
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {data.consumptionModels.map((m, idx) => (
-          <div key={m.slug} className="animate-panel-in h-full" style={{ animationDelay: `${idx * 60}ms` }}>
+          <Reveal key={m.slug} delay={idx * 70} className="h-full">
             <Panel className="h-full">
               <h4 className="text-[15px] font-medium text-ink">{m.name}</h4>
               <p className="mt-1 text-xs text-ink-3">Operated by: {m.operatedBy}</p>
               <p className="mt-3 text-sm leading-relaxed text-ink-2">{m.description}</p>
             </Panel>
-          </div>
+          </Reveal>
         ))}
       </div>
     </div>

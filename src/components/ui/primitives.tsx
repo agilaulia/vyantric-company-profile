@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Reveal } from "@/components/ui/motion";
+import { Reveal, ScrollFloat } from "@/components/ui/motion";
 
 export function Section({
   id,
@@ -19,11 +19,13 @@ export function Section({
   return (
     <section id={id} className={`overflow-x-clip border-t border-line ${band ? "bg-band" : "bg-canvas"}`}>
       <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
-        <Reveal direction="up" duration={600} className="mb-10 max-w-3xl">
-          <p className="font-mono text-xs tracking-wider text-accent">{index}</p>
-          <h2 className="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{title}</h2>
-          {lead && <p className="mt-3 text-[15px] leading-relaxed text-ink-2">{lead}</p>}
-        </Reveal>
+        <ScrollFloat speed={10}>
+          <Reveal direction="up" duration={600} className="mb-10 max-w-3xl">
+            <p className="font-mono text-xs tracking-wider text-accent">{index}</p>
+            <h2 className="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{title}</h2>
+            {lead && <p className="mt-3 text-[15px] leading-relaxed text-ink-2">{lead}</p>}
+          </Reveal>
+        </ScrollFloat>
         {children}
       </div>
     </section>

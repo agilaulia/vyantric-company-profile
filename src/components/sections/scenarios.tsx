@@ -95,14 +95,10 @@ export function ScenariosSection({ initial }: { initial: Scenario[] }) {
         {state === "loading" && <p className="text-sm text-ink-3">Loading…</p>}
       </div>
 
-      <Reveal direction="up" delay={100}>
-        <div className={`grid gap-4 transition-opacity duration-200 lg:grid-cols-3 ${state === "loading" ? "opacity-50" : ""}`}>
-          {items.map((s, idx) => (
-            <article
-              key={`${selected}-${s.slug}`}
-              style={{ animationDelay: `${idx * 70}ms` }}
-              className="animate-panel-in flex flex-col rounded-md border border-line bg-panel p-5 transition-[transform,border-color,background-color] duration-300 ease-out hover:-translate-y-0.5 hover:border-line-strong hover:bg-panel-hover/60"
-            >
+      <div className={`grid gap-4 transition-opacity duration-200 lg:grid-cols-3 ${state === "loading" ? "opacity-50" : ""}`}>
+        {items.map((s, idx) => (
+          <Reveal key={`${selected}-${s.slug}`} delay={idx * 85} className="h-full">
+            <article className="flex h-full flex-col rounded-md border border-line bg-panel p-5 transition-[transform,border-color,background-color] duration-300 ease-out hover:-translate-y-0.5 hover:border-line-strong hover:bg-panel-hover/60">
               <div className="flex items-start justify-between gap-3">
                 <h3 className="text-base font-medium text-ink">{s.title}</h3>
                 {s.indicativePackage && <Badge>{s.indicativePackage.code}</Badge>}
@@ -120,10 +116,10 @@ export function ScenariosSection({ initial }: { initial: Scenario[] }) {
                 </div>
               ))}
             </article>
-          ))}
-          {items.length === 0 && state === "idle" && <p className="text-sm text-ink-2">No scenarios for this industry yet.</p>}
-        </div>
-      </Reveal>
+          </Reveal>
+        ))}
+        {items.length === 0 && state === "idle" && <p className="text-sm text-ink-2">No scenarios for this industry yet.</p>}
+      </div>
     </Section>
   );
 }

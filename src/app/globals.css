@@ -72,24 +72,29 @@ body {
   will-change: opacity, transform;
 }
 
+.reveal[data-visible="false"] {
+  transition-delay: 0ms !important;
+  transition-duration: 320ms !important;
+}
+
 .reveal[data-reveal="up"] {
-  transform: translate3d(0, 26px, 0) scale(0.99);
+  transform: translate3d(0, 30px, 0) scale(0.985);
 }
 
 .reveal[data-reveal="down"] {
-  transform: translate3d(0, -22px, 0);
+  transform: translate3d(0, -26px, 0) scale(0.985);
 }
 
 .reveal[data-reveal="left"] {
-  transform: translate3d(28px, 0, 0);
+  transform: translate3d(32px, 0, 0);
 }
 
 .reveal[data-reveal="right"] {
-  transform: translate3d(-28px, 0, 0);
+  transform: translate3d(-32px, 0, 0);
 }
 
 .reveal[data-reveal="fade"] {
-  transform: scale(0.985);
+  transform: scale(0.98);
 }
 
 .reveal[data-visible="true"] {

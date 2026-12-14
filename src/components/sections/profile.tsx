@@ -1,4 +1,4 @@
-import { Reveal } from "@/components/ui/motion";
+import { Reveal, ScrollFloat } from "@/components/ui/motion";
 import { Panel, Section } from "@/components/ui/primitives";
 import type { getCompany } from "@/server/services/company.service";
 
@@ -40,7 +40,8 @@ export function ProfileSection({ data }: { data: Company }) {
       </Reveal>
 
       <div className="mt-12 grid gap-10 lg:grid-cols-2">
-        <Reveal direction="right" delay={60}>
+        <ScrollFloat speed={12} desktopOnly>
+          <Reveal direction="right" delay={60}>
           <h3 className="mb-4 text-sm font-medium text-ink">Build a SOC — or turn one on</h3>
           <div className="overflow-x-auto rounded-md border border-line">
             <table className="w-full min-w-[480px] text-left text-sm">
@@ -63,9 +64,11 @@ export function ProfileSection({ data }: { data: Company }) {
             </table>
           </div>
           <p className="mt-2 text-xs text-ink-3">Cost comparisons are indicative. Final commercial terms are agreed per engagement scope.</p>
-        </Reveal>
+          </Reveal>
+        </ScrollFloat>
 
-        <Reveal direction="left" delay={140}>
+        <ScrollFloat speed={-14} desktopOnly>
+          <Reveal direction="left" delay={140}>
           <h3 className="mb-4 text-sm font-medium text-ink">Frameworks we help you operate and evidence</h3>
           <ul className="flex flex-wrap gap-2">
             {data.complianceFrameworks.map((f) => (
@@ -92,7 +95,8 @@ export function ProfileSection({ data }: { data: Company }) {
               </li>
             ))}
           </ul>
-        </Reveal>
+          </Reveal>
+        </ScrollFloat>
       </div>
     </Section>
   );

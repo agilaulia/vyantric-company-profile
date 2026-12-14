@@ -31,23 +31,23 @@ function PhaseGrid({ phases }: { phases: Phase[] }) {
   return (
     <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
       {phases.map((p, idx) => (
-        <li
-          key={p.phase}
-          className="animate-panel-in rounded-md border border-line bg-panel p-5 transition-[transform,border-color,background-color] duration-300 ease-out hover:-translate-y-0.5 hover:border-line-strong hover:bg-panel-hover/60"
-          style={{ animationDelay: `${idx * 65}ms` }}
-        >
-          <p className="font-mono text-xs text-accent">
-            {pad(p.phase)} · {p.timeframe}
-          </p>
-          <h4 className="mt-2 text-[15px] font-medium text-ink">{p.title}</h4>
-          <ul className="mt-3 space-y-1.5 text-sm text-ink-2">
-            {(p.milestones as string[]).map((m) => (
-              <li key={m} className="flex gap-2">
-                <span aria-hidden className="mt-2 h-1 w-1 shrink-0 rounded-full bg-ink-3" />
-                {m}
-              </li>
-            ))}
-          </ul>
+        <li key={p.phase} className="h-full">
+          <Reveal delay={idx * 80} className="h-full">
+            <div className="h-full rounded-md border border-line bg-panel p-5 transition-[transform,border-color,background-color] duration-300 ease-out hover:-translate-y-0.5 hover:border-line-strong hover:bg-panel-hover/60">
+              <p className="font-mono text-xs text-accent">
+                {pad(p.phase)} · {p.timeframe}
+              </p>
+              <h4 className="mt-2 text-[15px] font-medium text-ink">{p.title}</h4>
+              <ul className="mt-3 space-y-1.5 text-sm text-ink-2">
+                {(p.milestones as string[]).map((m) => (
+                  <li key={m} className="flex gap-2">
+                    <span aria-hidden className="mt-2 h-1 w-1 shrink-0 rounded-full bg-ink-3" />
+                    {m}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
         </li>
       ))}
     </ol>

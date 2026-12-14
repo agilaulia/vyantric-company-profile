@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent, type ReactNode } from "react";
-import { Reveal } from "@/components/ui/motion";
+import { Reveal, ScrollFloat } from "@/components/ui/motion";
 import { Badge, Section } from "@/components/ui/primitives";
 
 type ApiError = { field?: string; message: string };
@@ -166,7 +166,8 @@ export function AssessmentSection({ office }: { office: { address: string; email
       lead="Understand your exposure first — then deploy to your risk profile. Vyantric proposes a structured 2-week discovery before any SOC/MDR deployment."
     >
       <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
-        <Reveal direction="right" delay={60}>
+        <ScrollFloat speed={-16} desktopOnly>
+          <Reveal direction="right" delay={60}>
           <h3 className="text-sm font-medium text-ink">What the discovery covers</h3>
           <ol className="mt-4 divide-y divide-line rounded-md border border-line">
             {SCOPES.map(([, label], i) => (
@@ -183,9 +184,11 @@ export function AssessmentSection({ office }: { office: { address: string; email
             <p>{office.email}</p>
             <p className="mt-3">{office.address}</p>
           </div>
-        </Reveal>
+          </Reveal>
+        </ScrollFloat>
 
-        <Reveal direction="left" delay={140}>
+        <ScrollFloat speed={12} desktopOnly>
+          <Reveal direction="left" delay={140}>
         {result ? (
           <div className="animate-panel-in rounded-md border border-line bg-panel p-6" aria-live="polite">
             <p className="font-mono text-xs text-ok">REQUEST RECEIVED</p>
@@ -337,7 +340,8 @@ export function AssessmentSection({ office }: { office: { address: string; email
             </button>
           </form>
         )}
-        </Reveal>
+          </Reveal>
+        </ScrollFloat>
       </div>
     </Section>
   );
