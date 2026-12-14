@@ -94,6 +94,7 @@ model PackageService {
   service      Service        @relation(fields: [serviceId], references: [id], onDelete: Cascade)
 
   @@id([packageId, serviceId])
+  @@index([serviceId])
 }
 
 model ServiceAddon {
@@ -192,6 +193,7 @@ model IndustryScenario {
   displayOrder         Int             @default(0)
 
   @@index([industry])
+  @@index([recommendedPackageId])
 }
 
 // ---------------------------------------------------------------------------
@@ -225,6 +227,7 @@ model AssessmentSubmission {
   @@index([industry])
   @@index([status])
   @@index([createdAt])
+  @@index([recommendedPackageId])
 }
 
 // Atomic yearly counter used to mint reference codes (VYN-CRA-2026-0001)
