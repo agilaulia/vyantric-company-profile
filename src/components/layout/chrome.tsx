@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Reveal, ScrollProgress } from "@/components/ui/motion";
+import { Reveal } from "@/components/ui/motion";
 
 const links = [
   { href: "/#profile", label: "Profile" },
@@ -34,7 +34,6 @@ export function Navbar() {
         <Link href="/#assessment" className="btn btn-primary btn-sm">
           Request assessment
         </Link>
-        <ScrollProgress />
       </div>
     </header>
   );
