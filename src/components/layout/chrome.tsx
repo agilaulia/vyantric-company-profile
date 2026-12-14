@@ -10,27 +10,7 @@ const links = [
 ];
 
 export function Logo() {
-  return (
-    <span className="flex items-center gap-2.5">
-      <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
-        <defs>
-          <linearGradient id="vyLogoGrad" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stopColor="#62d3da" />
-            <stop offset="1" stopColor="#5b8def" />
-          </linearGradient>
-        </defs>
-        <rect width="24" height="24" rx="8" fill="url(#vyLogoGrad)" />
-        <g fill="#04161a">
-          <path d="M12 4.5a7.5 7.5 0 0 1 6.5 3.75L12 12z" />
-          <path d="M18.5 8.25A7.5 7.5 0 0 1 18.5 15.75L12 12z" opacity=".85" />
-          <path d="M18.5 15.75A7.5 7.5 0 0 1 12 19.5V12z" opacity=".7" />
-          <path d="M12 19.5a7.5 7.5 0 0 1-6.5-3.75L12 12z" opacity=".55" />
-          <path d="M5.5 15.75a7.5 7.5 0 0 1 0-7.5L12 12z" opacity=".4" />
-        </g>
-      </svg>
-      <span className="text-sm font-semibold tracking-[0.2em] text-ink">VYANTRIC</span>
-    </span>
-  );
+  return <span className="text-sm font-semibold tracking-[0.2em] text-ink">VYANTRIC</span>;
 }
 
 export function Navbar() {
