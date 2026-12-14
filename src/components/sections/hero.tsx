@@ -12,7 +12,6 @@ export function Hero({ tagline, summary, highlights }: { tagline: string; summar
         <ScrollFloat speed={14} desktopOnly>
           <Reveal direction="up" duration={650}>
             <span className="chip">
-              <span className="chip-dot" aria-hidden />
               MANAGED SECURITY SERVICES · INDONESIA
             </span>
             <h1 className="text-gradient mt-6 pb-1 text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.5rem]">
@@ -45,8 +44,7 @@ export function Hero({ tagline, summary, highlights }: { tagline: string; summar
         <ScrollFloat speed={-22} desktopOnly>
           <Reveal direction="left" delay={140} duration={700}>
             <aside aria-label="Contractual service levels" className="surface-glass p-2">
-              <div className="flex items-center gap-2.5 px-5 pb-3 pt-4">
-                <span className="chip-dot" aria-hidden />
+              <div className="px-5 pb-3 pt-4">
                 <p className="font-mono text-[11px] uppercase tracking-wider text-ink-2">Contractual service levels</p>
               </div>
               <dl className="space-y-1.5 pb-1">

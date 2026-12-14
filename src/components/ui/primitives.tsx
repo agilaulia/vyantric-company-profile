@@ -24,7 +24,6 @@ export function Section({
         <ScrollFloat speed={10}>
           <Reveal direction="up" duration={600} className="mb-12 max-w-3xl">
             <span className="chip">
-              <span className="chip-dot" aria-hidden />
               {index}
             </span>
             <h2 className="mt-5 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{title}</h2>
