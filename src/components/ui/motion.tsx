@@ -165,10 +165,10 @@ export function ScrollProgress() {
   }, []);
 
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] overflow-hidden bg-transparent">
+    <div aria-hidden="true" className="pointer-events-none absolute inset-x-10 bottom-0 h-[2px] overflow-hidden rounded-full bg-transparent">
       <div
         ref={barRef}
-        className="h-full w-full origin-left bg-accent/80 transition-transform duration-75 ease-out will-change-transform"
+        className="h-full w-full origin-left rounded-full bg-gradient-to-r from-accent to-accent-2 transition-transform duration-75 ease-out will-change-transform"
         style={{ transform: "scaleX(0)" }}
       />
     </div>

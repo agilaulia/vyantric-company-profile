@@ -4,7 +4,7 @@ import { useId, useState, type ReactNode } from "react";
 
 export type TabItem = { id: string; label: string; content: ReactNode };
 
-/** Minimal accessible tab switcher (WAI-ARIA tabs pattern, arrow-key navigation). */
+/** Accessible tab switcher (WAI-ARIA tabs pattern, arrow-key navigation) styled as a segmented pill control. */
 export function Tabs({ items, label }: { items: TabItem[]; label: string }) {
   const [active, setActive] = useState(items[0]?.id);
   const uid = useId();
@@ -19,7 +19,11 @@ export function Tabs({ items, label }: { items: TabItem[]; label: string }) {
 
   return (
     <div>
-      <div role="tablist" aria-label={label} className="flex flex-wrap gap-1 border-b border-line">
+      <div
+        role="tablist"
+        aria-label={label}
+        className="inline-flex max-w-full flex-wrap gap-1 rounded-[1.75rem] border border-white/10 bg-white/[0.035] p-1.5 backdrop-blur sm:rounded-full"
+      >
         {items.map((t, i) => {
           const selected = t.id === active;
           return (
@@ -33,8 +37,10 @@ export function Tabs({ items, label }: { items: TabItem[]; label: string }) {
               tabIndex={selected ? 0 : -1}
               onClick={() => setActive(t.id)}
               onKeyDown={(e) => onKeyDown(e, i)}
-              className={`-mb-px border-b-2 px-4 py-2.5 text-sm transition-colors ${
-                selected ? "border-accent text-ink" : "border-transparent text-ink-2 hover:text-ink"
+              className={`rounded-full px-4 py-2 text-sm transition-all duration-300 ${
+                selected
+                  ? "bg-gradient-to-br from-accent/25 to-accent-2/20 text-ink shadow-[inset_0_0_0_1px_rgba(98,211,218,0.35),0_8px_20px_-10px_rgba(63,193,201,0.6)]"
+                  : "text-ink-2 hover:bg-white/[0.06] hover:text-ink"
               }`}
             >
               {t.label}
@@ -49,7 +55,7 @@ export function Tabs({ items, label }: { items: TabItem[]; label: string }) {
           role="tabpanel"
           aria-labelledby={`${uid}-tab-${t.id}`}
           hidden={t.id !== active}
-          className="pt-6"
+          className="pt-8"
         >
           {t.id === active ? <div className="animate-panel-in">{t.content}</div> : null}
         </div>

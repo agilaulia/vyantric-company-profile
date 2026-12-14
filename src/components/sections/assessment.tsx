@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent, type ReactNode } from "react";
 import { Reveal, ScrollFloat } from "@/components/ui/motion";
-import { Badge, Section } from "@/components/ui/primitives";
+import { ArrowIcon, Badge, Section } from "@/components/ui/primitives";
 
 type ApiError = { field?: string; message: string };
 type Result = {
@@ -57,12 +57,15 @@ const SCOPES = [
 ] as const;
 
 const inputCls =
-  "w-full rounded border border-line-strong bg-canvas px-3 py-2 text-sm text-ink placeholder:text-ink-3 focus:border-accent focus:outline-none";
+  "w-full rounded-2xl border border-line-strong bg-canvas/60 px-4 py-3 text-sm text-ink placeholder:text-ink-3 transition-all duration-200 hover:border-accent/40 focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/15";
+
+const optionCls =
+  "flex cursor-pointer items-start gap-3 rounded-2xl border border-line bg-white/[0.025] px-4 py-3 text-sm text-ink-2 transition-colors duration-200 hover:border-accent/40 hover:bg-white/[0.05]";
 
 function Field({ label, name, error, hint, children }: { label: string; name: string; error?: string; hint?: string; children: ReactNode }) {
   return (
     <div>
-      <label htmlFor={name} className="mb-1.5 block text-sm text-ink">
+      <label htmlFor={name} className="mb-2 block text-sm text-ink">
         {label}
       </label>
       {children}
@@ -168,19 +171,21 @@ export function AssessmentSection({ office }: { office: { address: string; email
       <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
         <ScrollFloat speed={-16} desktopOnly>
           <Reveal direction="right" delay={60}>
-          <h3 className="text-sm font-medium text-ink">What the discovery covers</h3>
-          <ol className="mt-4 divide-y divide-line rounded-md border border-line">
+          <h3 className="mb-5 text-sm font-medium uppercase tracking-wider text-ink-3">What the discovery covers</h3>
+          <ol className="space-y-2.5">
             {SCOPES.map(([, label], i) => (
-              <li key={label} className="flex gap-3 px-4 py-3 text-sm text-ink-2 transition-colors duration-150 hover:bg-panel/60">
-                <span className="font-mono text-xs text-accent">{String(i + 1).padStart(2, "0")}</span>
+              <li key={label} className="surface surface-flat flex items-center gap-4 !rounded-2xl px-4 py-3.5 text-sm text-ink-2">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-accent/30 bg-accent/10 font-mono text-xs text-accent-hover">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
                 {label}
               </li>
             ))}
           </ol>
-          <div className="mt-8 text-sm leading-relaxed text-ink-2">
+          <div className="surface surface-flat mt-6 p-6 text-sm leading-relaxed text-ink-2">
             <p className="font-medium text-ink">{office.contactName}</p>
             <p>Vyantric</p>
-            <p className="mt-2">{office.phone}</p>
+            <p className="mt-3">{office.phone}</p>
             <p>{office.email}</p>
             <p className="mt-3">{office.address}</p>
           </div>
@@ -190,12 +195,12 @@ export function AssessmentSection({ office }: { office: { address: string; email
         <ScrollFloat speed={12} desktopOnly>
           <Reveal direction="left" delay={140}>
         {result ? (
-          <div className="animate-panel-in rounded-md border border-line bg-panel p-6" aria-live="polite">
-            <p className="font-mono text-xs text-ok">REQUEST RECEIVED</p>
-            <h3 className="mt-2 text-xl font-semibold text-ink">Your reference: <span className="font-mono">{result.referenceCode}</span></h3>
+          <div className="animate-panel-in surface surface-flat !rounded-[2rem] p-7 sm:p-8" aria-live="polite">
+            <p className="chip !text-ok">REQUEST RECEIVED</p>
+            <h3 className="mt-4 text-xl font-semibold text-ink">Your reference: <span className="font-mono">{result.referenceCode}</span></h3>
             <p className="mt-2 text-sm text-ink-2">{result.nextStep}</p>
 
-            <div className="mt-5 rounded border border-line bg-canvas p-4">
+            <div className="mt-6 rounded-3xl border border-line bg-canvas/50 p-5">
               <div className="flex items-center justify-between gap-3">
                 <p className="text-sm text-ink-3">Indicative recommendation</p>
                 <Badge tone="accent">{result.recommendation.package.code}</Badge>
@@ -207,7 +212,7 @@ export function AssessmentSection({ office }: { office: { address: string; email
                 ))}
               </ul>
               {result.recommendation.estimatedAddons.length > 0 && (
-                <div className="mt-4 border-t border-line pt-3 text-sm text-ink-2">
+                <div className="mt-4 border-t border-line pt-4 text-sm text-ink-2">
                   <p className="text-ink">Likely add-ons</p>
                   <ul className="mt-1 space-y-1">
                     {result.recommendation.estimatedAddons.map((a) => (
@@ -226,7 +231,7 @@ export function AssessmentSection({ office }: { office: { address: string; email
                 Reference code
               </label>
               <input id="lookup" value={lookupCode} onChange={(e) => setLookupCode(e.target.value)} placeholder="VYN-CRA-2026-0001" className={`${inputCls} max-w-xs font-mono`} />
-              <button className="rounded border border-line-strong px-3 py-2 text-sm text-ink hover:bg-panel-hover">Check status</button>
+              <button className="btn btn-ghost btn-sm">Check status</button>
               {lookup && <p className="w-full text-xs text-ink-2">{lookup}</p>}
             </form>
 
@@ -236,15 +241,15 @@ export function AssessmentSection({ office }: { office: { address: string; email
                 setResult(null);
                 setLookup(null);
               }}
-              className="mt-6 text-sm text-accent hover:text-accent-hover"
+              className="btn btn-ghost btn-sm mt-6"
             >
               Submit another request
             </button>
           </div>
         ) : (
-          <form onSubmit={onSubmit} noValidate className="rounded-md border border-line bg-panel p-6">
+          <form onSubmit={onSubmit} noValidate className="surface surface-flat !rounded-[2rem] p-7 sm:p-8">
             {formError && (
-              <p role="alert" className="mb-5 rounded border border-danger/40 bg-danger/10 px-3 py-2 text-sm text-ink">
+              <p role="alert" className="mb-6 rounded-2xl border border-danger/40 bg-danger/10 px-4 py-3 text-sm text-ink">
                 {formError}
               </p>
             )}
@@ -301,17 +306,17 @@ export function AssessmentSection({ office }: { office: { address: string; email
               </Field>
             </div>
 
-            <label className="mt-5 flex items-start gap-2.5 text-sm text-ink-2">
-              <input type="checkbox" name="isRegulatedEntity" className="mt-0.5 accent-[#3fb0b8]" />
+            <label className={`${optionCls} mt-6`}>
+              <input type="checkbox" name="isRegulatedEntity" className="mt-0.5 h-4 w-4 accent-[#3fc1c9]" />
               We are a regulated or supervised entity (e.g. OJK-supervised, government, SOE, critical infrastructure).
             </label>
 
-            <fieldset className="mt-5">
-              <legend className="mb-2 text-sm text-ink">Assessment scope</legend>
-              <div className="grid gap-2 sm:grid-cols-2">
+            <fieldset className="mt-6">
+              <legend className="mb-3 text-sm text-ink">Assessment scope</legend>
+              <div className="grid gap-2.5 sm:grid-cols-2">
                 {SCOPES.map(([v, l]) => (
-                  <label key={v} className="flex items-start gap-2.5 text-sm text-ink-2">
-                    <input type="checkbox" name="assessmentScopes" value={v} className="mt-0.5 accent-[#3fb0b8]" />
+                  <label key={v} className={optionCls}>
+                    <input type="checkbox" name="assessmentScopes" value={v} className="mt-0.5 h-4 w-4 accent-[#3fc1c9]" />
                     {l}
                   </label>
                 ))}
@@ -325,18 +330,15 @@ export function AssessmentSection({ office }: { office: { address: string; email
               </Field>
             </div>
 
-            <label className="mt-5 flex items-start gap-2.5 text-sm text-ink-2">
-              <input type="checkbox" name="consentToContact" className="mt-0.5 accent-[#3fb0b8]" />
+            <label className={`${optionCls} mt-6`}>
+              <input type="checkbox" name="consentToContact" className="mt-0.5 h-4 w-4 accent-[#3fc1c9]" />
               I agree that Vyantric may contact me about this assessment request.
             </label>
             {err("consentToContact") && <p role="alert" className="mt-1 text-xs text-danger">{err("consentToContact")}</p>}
 
-            <button
-              type="submit"
-              disabled={submitting}
-              className="mt-6 rounded bg-accent px-5 py-2.5 text-sm font-medium text-accent-ink transition-all duration-200 hover:-translate-y-px hover:bg-accent-hover active:translate-y-0 disabled:opacity-60"
-            >
+            <button type="submit" disabled={submitting} className="btn btn-primary mt-8 w-full sm:w-auto">
               {submitting ? "Submitting…" : "Request assessment"}
+              {!submitting && <ArrowIcon />}
             </button>
           </form>
         )}

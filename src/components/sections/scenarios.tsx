@@ -73,15 +73,17 @@ export function ScenariosSection({ initial }: { initial: Scenario[] }) {
       band
     >
       <Reveal direction="up" delay={40}>
-        <div className="mb-6 flex flex-wrap gap-2" role="group" aria-label="Filter scenarios by industry">
+        <div className="mb-8 flex flex-wrap gap-2.5" role="group" aria-label="Filter scenarios by industry">
           {["ALL", ...industries].map((i) => (
             <button
               key={i}
               type="button"
               onClick={() => handleSelect(i)}
               aria-pressed={selected === i}
-              className={`rounded border px-3 py-1.5 text-sm transition-all duration-200 ${
-                selected === i ? "border-accent bg-accent/10 text-ink" : "border-line-strong text-ink-2 hover:border-accent/50 hover:text-ink"
+              className={`rounded-full border px-5 py-2 text-sm transition-all duration-300 ${
+                selected === i
+                  ? "border-accent/50 bg-gradient-to-br from-accent/25 to-accent-2/20 text-ink shadow-[0_8px_22px_-10px_rgba(63,193,201,0.7)]"
+                  : "border-line-strong bg-white/[0.03] text-ink-2 hover:-translate-y-0.5 hover:border-accent/50 hover:text-ink"
               }`}
             >
               {i === "ALL" ? "All industries" : labelFor(i)}
@@ -95,13 +97,13 @@ export function ScenariosSection({ initial }: { initial: Scenario[] }) {
         {state === "loading" && <p className="text-sm text-ink-3">Loading…</p>}
       </div>
 
-      <div className={`grid gap-4 transition-opacity duration-200 lg:grid-cols-3 ${state === "loading" ? "opacity-50" : ""}`}>
+      <div className={`grid gap-5 transition-opacity duration-200 lg:grid-cols-3 ${state === "loading" ? "opacity-50" : ""}`}>
         {items.map((s, idx) => (
           <Reveal key={`${selected}-${s.slug}`} delay={idx * 85} className="h-full">
-            <article className="flex h-full flex-col rounded-md border border-line bg-panel p-5 transition-[transform,border-color,background-color] duration-300 ease-out hover:-translate-y-0.5 hover:border-line-strong hover:bg-panel-hover/60">
+            <article className="surface flex h-full flex-col p-6">
               <div className="flex items-start justify-between gap-3">
                 <h3 className="text-base font-medium text-ink">{s.title}</h3>
-                {s.indicativePackage && <Badge>{s.indicativePackage.code}</Badge>}
+                {s.indicativePackage && <Badge tone="accent">{s.indicativePackage.code}</Badge>}
               </div>
               {(
                 [
@@ -110,8 +112,8 @@ export function ScenariosSection({ initial }: { initial: Scenario[] }) {
                   ["Result", s.result],
                 ] as const
               ).map(([label, text]) => (
-                <div key={label} className="mt-4 border-t border-line pt-3 first-of-type:mt-4">
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-accent">{label}</p>
+                <div key={label} className="mt-4 rounded-2xl bg-white/[0.035] px-4 py-3.5 first-of-type:mt-5">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-accent-hover">{label}</p>
                   <p className="mt-1.5 text-sm leading-relaxed text-ink-2">{text}</p>
                 </div>
               ))}
