@@ -2,11 +2,11 @@ import Link from "next/link";
 import { Reveal, ScrollProgress } from "@/components/ui/motion";
 
 const links = [
-  { href: "#profile", label: "Profile" },
-  { href: "#catalog", label: "Catalog" },
-  { href: "#operations", label: "Operations" },
-  { href: "#sla", label: "SLA" },
-  { href: "#scenarios", label: "Scenarios" },
+  { href: "/#profile", label: "Profile" },
+  { href: "/#catalog", label: "Catalog" },
+  { href: "/#operations", label: "Operations" },
+  { href: "/#sla", label: "SLA" },
+  { href: "/#scenarios", label: "Scenarios" },
 ];
 
 export function Logo() {
@@ -42,18 +42,18 @@ export function Navbar() {
         </Link>
         <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
           {links.map((l) => (
-            <a
+            <Link
               key={l.href}
               href={l.href}
               className="rounded-full px-4 py-2 text-sm text-ink-2 transition-colors duration-200 hover:bg-white/[0.06] hover:text-ink"
             >
               {l.label}
-            </a>
+            </Link>
           ))}
         </nav>
-        <a href="#assessment" className="btn btn-primary btn-sm">
+        <Link href="/#assessment" className="btn btn-primary btn-sm">
           Request assessment
-        </a>
+        </Link>
         <ScrollProgress />
       </div>
     </header>
@@ -92,9 +92,17 @@ export function Footer({ legalName, address, email, phone }: { legalName: string
         </div>
       </Reveal>
       <div className="relative border-t border-white/[0.06]">
-        <p className="mx-auto max-w-6xl px-5 py-5 text-xs text-ink-3 sm:px-8">
-          © {new Date().getFullYear()} {legalName}. All rights reserved.
-        </p>
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-5 text-xs text-ink-3 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+          <p>© {new Date().getFullYear()} {legalName}. All rights reserved.</p>
+          <div className="flex flex-wrap items-center gap-6">
+            <Link href="/privacy-policy" className="transition-colors duration-200 hover:text-ink">
+              Privacy Policy
+            </Link>
+            <Link href="/terms-of-use" className="transition-colors duration-200 hover:text-ink">
+              Terms of Use
+            </Link>
+          </div>
+        </div>
       </div>
     </footer>
   );
