@@ -11,10 +11,7 @@ export function Hero({ tagline, summary, highlights }: { tagline: string; summar
       <div className="relative mx-auto grid max-w-6xl gap-14 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[1.2fr_1fr] lg:items-center">
         <ScrollFloat speed={14} desktopOnly>
           <Reveal direction="up" duration={650}>
-            <span className="chip">
-              MANAGED SECURITY SERVICES · INDONESIA
-            </span>
-            <h1 className="text-gradient mt-6 pb-1 text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.5rem]">
+            <h1 className="text-gradient pb-1 text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.5rem]">
               {tagline}
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-ink-2 sm:text-lg">{summary}</p>
